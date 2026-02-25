@@ -18,8 +18,8 @@ ScopeGuard AI surfaces the exact risky language in seconds and proposes safer cl
 
 ## Monorepo Layout
 - `package.json` - npm workspaces root config
-- `scopeguard-sever/` - Node + Express API
-- `scopeguard-ui/` - Next.js frontend
+- `scopeguard-ui/` - Next.js frontend + API routes (`app/api/*`)
+- `scopeguard-sever/` - legacy Express backend (not used in current app flow)
 - `scopeguard-sever/samples/` - sample input files for demo
 - `screenshots/` - demo screenshots
 
@@ -29,17 +29,11 @@ ScopeGuard AI surfaces the exact risky language in seconds and proposes safer cl
 - OpenAI API key
 
 ## Environment
-### Backend (`scopeguard-sever/.env`)
+### App (`scopeguard-ui/.env.local`)
 ```env
 OPENAI_API_KEY=YOUR_KEY_HERE
 OPENAI_MODEL=gpt-4.1-mini
-PORT=3001
 NODE_ENV=development
-```
-
-### Frontend (`scopeguard-ui/.env.local`)
-```env
-NEXT_PUBLIC_API_BASE=http://localhost:3001
 ```
 
 ## Run Locally
@@ -49,22 +43,14 @@ cd scopeguard
 npm install
 ```
 
-### 2) Run apps
-Run each app in separate terminals:
-
-Terminal 1 (API):
-```bash
-npm run dev:api
-```
-
-Terminal 2 (Web):
+### 2) Run app
 ```bash
 npm run dev:web
 ```
 
-Health check (API):
+Health check:
 ```bash
-curl http://localhost:3001/health
+curl http://localhost:3000/api/health
 ```
 
 Open web app:
@@ -101,12 +87,12 @@ Example markdown once captured:
 
 ## Quick Test (Text Only)
 ```bash
-curl -X POST http://localhost:3001/analyze \\
+curl -X POST http://localhost:3000/api/analyze \\
   -F 'text=This proposal includes website design and development. Revisions as needed. Payment due later. The provider may continue work without milestone approvals.'
 ```
 
 ## API Notes
-`POST /analyze` returns:
+`POST /api/analyze` returns:
 - `risk_score`, `risk_level`, `summary`
 - `missing_sections`, `top_actions`
 - `issues[]` with optional `offsets`

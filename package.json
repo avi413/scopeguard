@@ -3,7 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "workspaces": [
-    "scopeguard-sever",
     "scopeguard-ui"
   ],
   "scripts": {
@@ -11,10 +10,8 @@
     "build": "npm run build --workspaces --if-present",
     "start": "npm run start --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
-    "dev:api": "npm run dev --workspace scopeguard-sever",
     "dev:web": "npm run dev --workspace scopeguard-ui",
     "build:web": "npm run build --workspace scopeguard-ui",
-    "start:api": "npm run start --workspace scopeguard-sever",
     "start:web": "npm run start --workspace scopeguard-ui"
   }
 }
